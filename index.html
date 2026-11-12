@@ -87,9 +87,36 @@
     <div class="who">
       <div class="badge town" id="badge" title="Ashvale">
         <div class="badge-mark" aria-hidden="true">
-          <span class="badge-gem"></span>
-          <span class="badge-keep"></span>
-          <span class="badge-letter">A</span>
+          <!-- Heraldic crest: lozenge, ridge, keep, letter. Replaces the empty
+               canvas diamond. paintBadge toggles .town so person faces win. -->
+          <svg class="badge-crest" viewBox="0 0 48 48" width="40" height="40">
+            <defs>
+              <linearGradient id="ashGem" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f6e2a8"/>
+                <stop offset="42%" stop-color="#e3b64a"/>
+                <stop offset="100%" stop-color="#7a5c18"/>
+              </linearGradient>
+            </defs>
+            <!-- lozenge -->
+            <path fill="url(#ashGem)" stroke="#3a2f14" stroke-width="1.5"
+              d="M24 2.5 L45.5 24 L24 45.5 L2.5 24 Z"/>
+            <!-- inner ring so it reads as a crest, not an empty gem -->
+            <path fill="none" stroke="#1a1408" stroke-width="1.1" opacity=".35"
+              d="M24 7 L40 24 L24 41 L8 24 Z"/>
+            <!-- keep: twin towers, battlements, lit gate -->
+            <path fill="#120f1d"
+              d="M15.5 30 V18.5 H19 V15 H21.5 V18.5 H24.8 V13.5 H28.5 V18.5 H32 V30 Z"/>
+            <path fill="#120f1d"
+              d="M15.5 18.5 H19 L17.25 16.2 Z M24.8 18.5 H28.5 L26.65 15.8 Z"/>
+            <rect x="21.2" y="22.5" width="5.6" height="7.5" rx=".5" fill="#f0d78a"/>
+            <rect x="22.6" y="24" width="2.8" height="3.2" fill="#120f1d"/>
+            <!-- ridge under the keep -->
+            <path fill="#1a1408"
+              d="M12 30.5 L24 26.5 L36 30.5 L33.5 33.5 L14.5 33.5 Z"/>
+            <text x="24" y="41.2" text-anchor="middle"
+              font-family="Cinzel, Georgia, serif" font-size="9" font-weight="700"
+              fill="#1a1408">A</text>
+          </svg>
         </div>
         <canvas id="portrait" width="120" height="120"></canvas>
       </div>
